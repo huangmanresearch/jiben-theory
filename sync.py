@@ -1,6 +1,7 @@
 """Refresh the public catalog only after all three pairs agree."""
 from pathlib import Path
-import hashlib, json, re, subprocess, time
+import hashlib, json, re, subprocess, os
+from datetime import datetime, timezone
 
 works = [
     ('jiben-concept-canon','JBT-00001273','25497179','Concept Canon','概念正典'),
@@ -9,11 +10,25 @@ works = [
 ]
 base = 'https://github.com/huangmanresearch/'
 def get(url):
-    return subprocess.check_output(['curl','-fsSL','--proto','=https','--retry','4','--retry-delay','18','--retry-max-time','120','--max-time','90',url])
+    # One metadata request per selected work. Leave rate-limited runs for later.
+    return subprocess.check_output(['curl','-fsSL','--proto','=https','--max-time','90',url])
 def require(ok, what):
     if not ok:
         raise ValueError(what)
-def collect(work, previous):
+def unchanged(work, previous, a, commit):
+    repo,pid,parent,en,zh = work
+    tag = a['tag_name']
+    expected = previous.get('files', [])
+    return bool(expected and previous['id']==pid and previous['repository']==base+repo and
+        previous['concept_doi']=='10.5281/zenodo.'+parent and previous['tag']==tag and
+        previous['commit']==commit and previous['release']==a['html_url'] and
+        '**'+previous['version']+'**' in a['body'] and
+        re.findall(r'https://doi.org/(10\.5281/zenodo\.\d+)',a['body'])[:2]==
+        [previous['version_doi'],previous['concept_doi']] and
+        sorted((x['label'],x['browser_download_url'],x['size'],x['digest']) for x in a['assets'])==
+        sorted((x['name'],x['download'],x['bytes'],'sha256:'+x['sha256']) for x in expected))
+
+def collect(work, previous, audit=False):
     repo,pid,parent,en,zh = work
     api = 'repos/huangmanresearch/'+repo
     def gh(path):
@@ -22,6 +37,10 @@ def collect(work, previous):
     tag = a['tag_name']
     require(not a['draft'] and not a['prerelease'] and re.fullmatch(r'[\w.-]+',tag),repo)
     commit = gh('/commits/'+tag)['sha']
+    if not audit and unchanged(work,previous,a,commit):
+        print(repo, tag, 'unchanged, Zenodo requests 0, files', len(previous['files']), flush=True)
+        return previous
+    print(repo, tag, 'checking Zenodo metadata only', flush=True)
     z = json.loads(get('https://zenodo.org/api/records/'+parent+'/versions/latest'))
     m = z['metadata']
     doi = '10.5281/zenodo.'+str(z['id'])
@@ -72,10 +91,13 @@ def render(records):
             'RELEASES.md':'\n'.join(matrix)+'\n','CITING.md':'\n'.join(cites)}
 if __name__=='__main__':
     previous = {x['id']:x for x in json.loads(Path('releases.json').read_text())['works']}
+    audit = os.environ.get('AUDIT_WORK', '') or 'changes'
+    if os.environ.get('GITHUB_EVENT_NAME')=='schedule':
+        audit = dict(zip([1,11,21],[w[0] for w in works])).get(datetime.now(timezone.utc).day,'changes')
+    require(audit in ['changes']+[w[0] for w in works], 'unknown audit selection')
     result = []
     for w in works:
-        if result:
-            time.sleep(15)
-        result.append(collect(w,previous[w[1]]))
+        result.append(collect(w,previous[w[1]],audit==w[0]))
+    print('Verified',len(result),'works and',sum(len(x['files']) for x in result),'files',flush=True)
     for path,body in render(result).items():
         Path(path).write_text(body)

@@ -1,6 +1,16 @@
 name: Sync public editions
 on:
   workflow_dispatch:
+    inputs:
+      audit:
+        description: Recheck one work on Zenodo even if unchanged
+        type: choice
+        default: changes
+        options:
+          - changes
+          - jiben-concept-canon
+          - techcore-algebra-theorems
+          - jiben-core-unfolding
   schedule:
     - cron: '23 21 * * *'
 permissions:
@@ -9,12 +19,13 @@ concurrency: public-editions
 jobs:
   refresh:
     if: github.repository == 'huangmanresearch/jiben-theory' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - name: Match GitHub releases to Zenodo editions
         env:
+          AUDIT_WORK: ${{ inputs.audit }}
           GH_TOKEN: ${{ github.token }}
         run: python3 -B sync.py
       - name: Publish only changed index files

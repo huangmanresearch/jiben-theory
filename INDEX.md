@@ -16,6 +16,6 @@ Schema 1. Each element in `works` represents one independently released work. �
 jq -r '.works[] | [.id, .version, .version_doi] | @tsv' releases.json
 ```
 
-The [workflow](.github/workflows/sync.yml) checks daily and on manual dispatch. It reads Zenodo metadata and GitHub releases. It verifies changed files from GitHub and updates the matrix, citations and JSON together. A failed check leaves the previous snapshot in place. Pin a commit when reproducing an earlier analysis.
+The [workflow](.github/workflows/sync.yml) checks GitHub daily. Unchanged releases reuse verified metadata. A change triggers a Zenodo metadata check for that work. On the 1st, 11th and 21st (UTC), the scheduled run also checks the Canon, TCA and CORE respectively. Manual runs can select one work for an extra check. Only changed files are fetched from GitHub. A failed check preserves the previous snapshot.
 
-[同步任务](.github/workflows/sync.yml)每日检查，也可在发布后手动触发。任务读取 Zenodo 元数据与 GitHub 正式发行记录，从 GitHub 核验变化的附件，统一更新矩阵、引文与 JSON。核验失败时保留上次快照。复现既有研究请固定索引提交号。
+[同步任务](.github/workflows/sync.yml)每日核对 GitHub。未变化的发行记录复用已核元数据。有变化时只查对应作品的 Zenodo 元数据。每月 1、11、21 日（UTC）依次复核正典、定理库和 CORE，手动运行也可指定一库。仅从 GitHub 取变化的文件。遇到限流或核验失败时保留上次快照，后续再核。复现既有研究请固定索引提交号。
