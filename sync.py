@@ -1,6 +1,6 @@
 """Refresh the public catalog only after all three pairs agree."""
 from pathlib import Path
-import hashlib, json, re, subprocess
+import hashlib, json, re, subprocess, time
 
 works = [
     ('jiben-concept-canon','JBT-00001273','25497179','Concept Canon','概念正典'),
@@ -9,7 +9,7 @@ works = [
 ]
 base = 'https://github.com/huangmanresearch/'
 def get(url):
-    return subprocess.check_output(['curl','-fsSL','--proto','=https','--retry','3','--max-time','90',url])
+    return subprocess.check_output(['curl','-fsSL','--proto','=https','--retry','4','--retry-delay','18','--retry-max-time','120','--max-time','90',url])
 def require(ok, what):
     if not ok:
         raise ValueError(what)
@@ -22,7 +22,7 @@ def collect(work, previous):
     tag = a['tag_name']
     require(not a['draft'] and not a['prerelease'] and re.fullmatch(r'[\w.-]+',tag),repo)
     commit = gh('/commits/'+tag)['sha']
-    z = json.loads(get('https://zenodo.org/api/records/'+previous['version_doi'].split('.')[-1]+'/versions/latest'))
+    z = json.loads(get('https://zenodo.org/api/records/'+parent+'/versions/latest'))
     m = z['metadata']
     doi = '10.5281/zenodo.'+str(z['id'])
     concept = '10.5281/zenodo.'+parent
@@ -72,6 +72,10 @@ def render(records):
             'RELEASES.md':'\n'.join(matrix)+'\n','CITING.md':'\n'.join(cites)}
 if __name__=='__main__':
     previous = {x['id']:x for x in json.loads(Path('releases.json').read_text())['works']}
-    result = [collect(w,previous[w[1]]) for w in works]
+    result = []
+    for w in works:
+        if result:
+            time.sleep(15)
+        result.append(collect(w,previous[w[1]]))
     for path,body in render(result).items():
         Path(path).write_text(body)
