@@ -1,0 +1,27 @@
+name: Sync public editions
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 21 * * *'
+permissions:
+  contents: write
+concurrency: public-editions
+jobs:
+  refresh:
+    if: github.repository == 'huangmanresearch/jiben-theory' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Match GitHub releases to Zenodo editions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B sync.py
+      - name: Publish only changed index files
+        run: |
+          git add -- RELEASES.md CITING.md releases.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh verified public editions'
+          git push origin HEAD:main

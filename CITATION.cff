@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "For research claims, cite the edition listed in CITING.md. 研究引用请使用 CITING.md 中对应版本的 DOI。"
+title: "Jiben Theory research index / 技本论研究索引"
+authors:
+  - family-names: Huang
+    given-names: Man
+    orcid: "https://orcid.org/0009-0003-3809-5105"
+repository-code: "https://github.com/huangmanresearch/jiben-theory"
+url: "https://jibentheory.com/"
