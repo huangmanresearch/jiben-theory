@@ -35,3 +35,23 @@ python3 -B make_receipt.py PUBLIC_RECORD.json /path/to/repository/editions/TAG
 A new version must match both DataCite records and the tagged receipt or a direct Zenodo response. The workflow verifies changed files from GitHub against byte counts, MD5 and SHA-256. Missing evidence or a mismatch stops publication of the index. Reproduce an earlier analysis by pinning its commit.
 
 新版必须通过 DataCite 双向关系和当前版本检查，并有该标签下的发行校验清单或直接取得的 Zenodo 公开元数据。仅从 GitHub 获取变化的附件，逐件核对字节数、MD5 与 SHA-256。证据不足或数据冲突时保留上次索引。复现研究时请固定提交号。
+
+## Joint edition policy · 联合发行编号规则
+
+**The next joint edition is reserved as 2027.1.0.** See the [verified edition matrix](RELEASES.md) for current releases. Earlier tags, filenames, citations and DOIs stay unchanged.
+
+**下次三库联合升级预定使用 2027.1.0。** 现行版本见[已核版本矩阵](RELEASES.md)。既有标签、文件名、引文和 DOI 均保留原值。
+
+| Field · 字段 | Rule · 规则 |
+|---|---|
+| YYYY | Year of the joint edition · 联合版发行年 |
+| N | Joint release number within that year, starting at 1 · 年内联合升级序号，从 1 起 |
+| P | Start at 0. Increment by one for each correction to the affected work · 联合版从 0 起，紧急纠错只将受影响作品的修订号加一 |
+
+Use the exact numeric version in Zenodo, CITATION.cff, release notes, attachment names and the public index. Use a leading v for the Git tag only. Each work retains its own concept DOI and receives a distinct version DOI. Keep manuscript revisions separate from public versions.
+
+Zenodo、CITATION.cff、发行说明、附件原名及公开索引统一使用三段数字。仅 Git 标签加 v 前缀，例如 v2027.1.0。各库沿用各自的作品 DOI，分别取得版本 DOI。内部稿次独立保留。
+
+The [policy check](version_policy.py) accepts a joint edition only when all three releases match. A correction such as 2027.1.1 can apply to one work. The next joint edition aligns all three at 2027.2.0, or 2028.1.0 if it falls in the following year. Link maintenance alone leaves versions unchanged.
+
+[自动检查](version_policy.py)要求联合版三库齐备且同号。单库紧急纠错可独立使用 2027.1.1，其他库保持原版。下一次联合升级在同年统一为 2027.2.0，若在次年则统一为 2028.1.0。只维护链接时沿用原版。部分就绪时保留上次完整索引，待三库齐备后重验。

@@ -2,6 +2,7 @@
 from pathlib import Path
 import hashlib, json, re, subprocess, os, base64
 from datetime import datetime, timezone
+import version_policy
 
 works = [
     ('jiben-concept-canon','JBT-00001273','25497179','Concept Canon','概念正典'),
@@ -173,6 +174,14 @@ if __name__=='__main__':
         if audit==w[0]:
             mode = 'direct' if os.environ.get('GITHUB_EVENT_NAME')=='workflow_dispatch' else 'registry'
         result.append(collect(w,previous[w[1]],mode))
+    print('Version policy:',version_policy.validate(previous,result),flush=True)
+    for item in result:
+        if item == previous[item['id']]:
+            continue
+        repo = item['repository'].removeprefix(base)
+        path = f"repos/huangmanresearch/{repo}/contents/CITATION.cff?ref={item['commit']}"
+        cff = subprocess.check_output(['gh','api',path,'-H','Accept: application/vnd.github.raw+json']).decode()
+        version_policy.check_citation(item,cff)
     print('Verified',len(result),'works and',sum(len(x['files']) for x in result),'files',flush=True)
     for path,body in render(result).items():
         Path(path).write_text(body)

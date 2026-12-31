@@ -3,6 +3,7 @@ import hashlib
 import json
 from pathlib import Path
 import sys
+from version_policy import check_edition
 
 def receipt(z, directory):
     m = z['metadata']
@@ -33,5 +34,7 @@ def receipt(z, directory):
 if __name__=='__main__':
     folder = Path(sys.argv[2])
     result = receipt(json.loads(Path(sys.argv[1]).read_text()),folder)
+    m = result['metadata']
+    check_edition(m['version'],folder.name,m['publication_date'],[x['key'] for x in result['files']])
     with (folder/'zenodo.json').open('x') as f:
         print(json.dumps(result,ensure_ascii=False,indent=2),file=f)
