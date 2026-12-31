@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       audit:
-        description: Recheck one work on Zenodo even if unchanged
+        description: Audit a DOI pair and request one Zenodo version record
         type: choice
         default: changes
         options:
@@ -23,6 +23,8 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+      - name: Test three release transitions offline
+        run: python3 -B test_sync.py > "$RUNNER_TEMP/offline.log"
       - name: Match GitHub releases to Zenodo editions
         env:
           AUDIT_WORK: ${{ inputs.audit }}

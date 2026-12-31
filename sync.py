@@ -1,6 +1,6 @@
 """Refresh the public catalog only after all three pairs agree."""
 from pathlib import Path
-import hashlib, json, re, subprocess, os
+import hashlib, json, re, subprocess, os, base64
 from datetime import datetime, timezone
 
 works = [
@@ -28,6 +28,74 @@ def unchanged(work, previous, a, commit):
         sorted((x['label'],x['browser_download_url'],x['size'],x['digest']) for x in a['assets'])==
         sorted((x['name'],x['download'],x['bytes'],'sha256:'+x['sha256']) for x in expected))
 
+def registry(doi, concept):
+    def fetch(identifier):
+        a = json.loads(get('https://api.datacite.org/dois/'+identifier))['data']['attributes']
+        require(a['doi']==identifier and a['state']=='findable',identifier)
+        return a
+
+    def linked(a, relation, target):
+        return any(x['relationType']==relation and x['relatedIdentifier']==target and
+                   x['relatedIdentifierType']=='DOI' for x in a['relatedIdentifiers'])
+
+    edition, series = fetch(doi), fetch(concept)
+    require(linked(edition,'IsVersionOf',concept) and linked(series,'HasVersion',doi)
+            and series['version']==edition['version'], 'DOI series or current edition mismatch')
+    require(edition['url'] in ['https://zenodo.org/doi/'+doi,
+            'https://zenodo.org/records/'+doi.split('.')[-1]], 'unexpected publisher URL')
+    require(edition['creators'][0]['name']=='Huang, Man' and
+            any(x.get('rightsIdentifier','').lower()=='cc-by-4.0' for x in edition['rightsList']),
+            'author or license mismatch')
+    return (edition['version'], edition['titles'][0]['title'],
+            next(x['date'] for x in edition['dates'] if x['dateType']=='Issued'))
+
+def zenodo_record(doi):
+    # Only a version record. Do not follow redirects or retry access denials.
+    url = 'https://zenodo.org/api/records/'+doi.split('.')[-1]
+    raw = subprocess.check_output(['curl','-sS','--max-time','45','--proto','=https',
+        '-A','JibenTheoryIndex/1.0 (+https://github.com/huangmanresearch/jiben-theory)',
+        '-w','\\n%{http_code}',url])
+    body, status = raw.rsplit(b'\n',1)
+    print('Zenodo version metadata HTTP',status.decode(),flush=True)
+    if status in (b'403',b'429'):
+        return None
+    require(status==b'200','Zenodo metadata unavailable')
+    return json.loads(body)
+
+def metadata(work, previous, a, commit, gh, same, audit):
+    repo,pid,parent,en,zh = work
+    links = re.findall(r'https://doi.org/(10\.5281/zenodo\.\d+)\)',a['body'])
+    concept = '10.5281/zenodo.'+parent
+    require(len(links)>=2 and links[1]==concept and links[0]!=concept, 'invalid release DOI pair')
+    doi = links[0]
+    version,title,date = registry(doi,concept)
+    require('**'+version+'**' in a['body'], 'version mismatch')
+    require(same or doi!=previous['version_doi'], 'changed release under existing DOI')
+    z = None
+    if not same:
+        # New editions can include a public checksum receipt in the tagged tree.
+        tree = gh('/git/trees/'+commit+'?recursive=1')
+        require(not tree['truncated'], 'incomplete release tree')
+        path = 'editions/'+a['tag_name']+'/zenodo.json'
+        entry = next((x for x in tree['tree'] if x['path']==path),None)
+        if entry:
+            require(entry['mode']=='100644' and entry['size']<1000000, path)
+            z = json.loads(base64.b64decode(gh('/git/blobs/'+entry['sha'])['content']))
+            print(repo,'tagged Zenodo receipt, Zenodo requests 0',flush=True)
+    if z is None and (not same or audit=='direct'):
+        z = zenodo_record(doi)
+    if z is None:
+        require(same, 'No verified receipt for new edition. Keep previous snapshot.')
+        require((previous['version'],previous['title'],previous['date'])==(version,title,date)
+                and previous['author']=='Huang, Man' and previous['license']=='CC-BY-4.0',
+                'indexed metadata differs from DOI registration')
+        print(repo,'DataCite DOI pair + previously verified Zenodo checksums + live GitHub assets',flush=True)
+        return None
+    require(z['doi']==doi and (z['metadata']['version'],z['metadata']['title'],
+            z['metadata']['publication_date'])==(version,title,date),'archive and DOI disagree')
+    print(repo,'DOI pair and edition metadata match',flush=True)
+    return z
+
 def collect(work, previous, audit=False):
     repo,pid,parent,en,zh = work
     api = 'repos/huangmanresearch/'+repo
@@ -37,11 +105,13 @@ def collect(work, previous, audit=False):
     tag = a['tag_name']
     require(not a['draft'] and not a['prerelease'] and re.fullmatch(r'[\w.-]+',tag),repo)
     commit = gh('/commits/'+tag)['sha']
-    if not audit and unchanged(work,previous,a,commit):
+    same = unchanged(work,previous,a,commit)
+    if not audit and same:
         print(repo, tag, 'unchanged, Zenodo requests 0, files', len(previous['files']), flush=True)
         return previous
-    print(repo, tag, 'checking Zenodo metadata only', flush=True)
-    z = json.loads(get('https://zenodo.org/api/records/'+parent+'/versions/latest'))
+    z = metadata(work,previous,a,commit,gh,same,audit)
+    if z is None:
+        return previous
     m = z['metadata']
     doi = '10.5281/zenodo.'+str(z['id'])
     concept = '10.5281/zenodo.'+parent
@@ -53,7 +123,7 @@ def collect(work, previous, audit=False):
     if previous:
         require(m['publication_date']>=previous['date'], 'date regression')
     files = {f['key']:f for f in z['files']}
-    require(files and len(files)==len(a['assets']) and set(files)=={x['label'] for x in a['assets']},repo)
+    require(files and len(files)==len(z['files'])==len(a['assets']) and set(files)=={x['label'] for x in a['assets']},repo)
     assets = []
     for x in sorted(a['assets'],key=lambda x:x['label']):
         name = x['label']
@@ -62,6 +132,8 @@ def collect(work, previous, audit=False):
         require(url.startswith(base+repo+'/releases/download/'+tag+'/') and name.startswith(pid+'_'),name)
         require(f['size']==x['size'] and re.fullmatch('sha256:[0-9a-f]{64}',x['digest']),name)
         item = dict(name=name,download=url,bytes=f['size'],sha256=x['digest'][7:],md5=f['checksum'].removeprefix('md5:'))
+        if same:
+            require(item in previous['files'], 'archive file digest mismatch')
         if item not in previous.get('files',[]):
             data = get(url)
             require(len(data)==f['size'] and hashlib.sha256(data).hexdigest()==item['sha256'] and
@@ -97,7 +169,10 @@ if __name__=='__main__':
     require(audit in ['changes']+[w[0] for w in works], 'unknown audit selection')
     result = []
     for w in works:
-        result.append(collect(w,previous[w[1]],audit==w[0]))
+        mode = False
+        if audit==w[0]:
+            mode = 'direct' if os.environ.get('GITHUB_EVENT_NAME')=='workflow_dispatch' else 'registry'
+        result.append(collect(w,previous[w[1]],mode))
     print('Verified',len(result),'works and',sum(len(x['files']) for x in result),'files',flush=True)
     for path,body in render(result).items():
         Path(path).write_text(body)
