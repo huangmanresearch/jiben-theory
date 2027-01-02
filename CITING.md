@@ -8,18 +8,18 @@ Cite the edition you consulted. Add the sense ID, theorem number and assumptions
 
 ## Concept Canon · 概念正典
 
-Huang, M. (2026). *Jiben Theory Concept Canon / 技本论概念正典* (3.0.0). Zenodo. https://doi.org/10.5281/zenodo.25796729
+Huang, M. (2027). *Jiben Theory Concept Canon / 技本论概念正典* (2027.1.0). Zenodo. https://doi.org/10.5281/zenodo.25886406
 
-[CITATION.cff](https://github.com/huangmanresearch/jiben-concept-canon/blob/81be94ddfcd3a03fbf2dbe8be5caf48fb4afc625/CITATION.cff) · [GitHub history · 历史发行](https://github.com/huangmanresearch/jiben-concept-canon/releases)
+[CITATION.cff](https://github.com/huangmanresearch/jiben-concept-canon/blob/b3eb4e248152397e2f156a985819caadbd7f92cb/CITATION.cff) · [GitHub history · 历史发行](https://github.com/huangmanresearch/jiben-concept-canon/releases)
 
 ## TechCore Algebra Theorem Library · 科技核代数定理库
 
-Huang, M. (2026). *科技核代数定理库* (TCA6 v6.28). Zenodo. https://doi.org/10.5281/zenodo.25796749
+Huang, M. (2027). *科技核代数定理库* (2027.1.0). Zenodo. https://doi.org/10.5281/zenodo.25897422
 
-[CITATION.cff](https://github.com/huangmanresearch/techcore-algebra-theorems/blob/5b2c3b63a87ace48a7a87d6be7847cec0919eb38/CITATION.cff) · [GitHub history · 历史发行](https://github.com/huangmanresearch/techcore-algebra-theorems/releases)
+[CITATION.cff](https://github.com/huangmanresearch/techcore-algebra-theorems/blob/04b4dcd3a5455cca2a751094daf33a8d152254a3/CITATION.cff) · [GitHub history · 历史发行](https://github.com/huangmanresearch/techcore-algebra-theorems/releases)
 
 ## CORE · 共同理论纲领
 
-Huang, M. (2026). *Jiben Core-Unfolding Theory: Common Theoretical Framework* (CORE R24). Zenodo. https://doi.org/10.5281/zenodo.25796755
+Huang, M. (2027). *Jiben Core-Unfolding Theory: Common Theoretical Framework* (2027.1.0). Zenodo. https://doi.org/10.5281/zenodo.25897426
 
-[CITATION.cff](https://github.com/huangmanresearch/jiben-core-unfolding/blob/f2db4a3e2b896eea3cef3ecd42749f5476e4d060/CITATION.cff) · [GitHub history · 历史发行](https://github.com/huangmanresearch/jiben-core-unfolding/releases)
+[CITATION.cff](https://github.com/huangmanresearch/jiben-core-unfolding/blob/534331a36bb29715bd3069614a290c0056881d44/CITATION.cff) · [GitHub history · 历史发行](https://github.com/huangmanresearch/jiben-core-unfolding/releases)

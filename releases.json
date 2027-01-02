@@ -6,72 +6,72 @@
       "en": "Concept Canon",
       "zh": "概念正典",
       "repository": "https://github.com/huangmanresearch/jiben-concept-canon",
-      "release": "https://github.com/huangmanresearch/jiben-concept-canon/releases/tag/v3.0.0",
-      "tag": "v3.0.0",
-      "commit": "81be94ddfcd3a03fbf2dbe8be5caf48fb4afc625",
-      "version": "3.0.0",
-      "version_doi": "10.5281/zenodo.25796729",
+      "release": "https://github.com/huangmanresearch/jiben-concept-canon/releases/tag/v2027.1.0",
+      "tag": "v2027.1.0",
+      "commit": "b3eb4e248152397e2f156a985819caadbd7f92cb",
+      "version": "2027.1.0",
+      "version_doi": "10.5281/zenodo.25886406",
       "concept_doi": "10.5281/zenodo.25497179",
-      "date": "2026-12-30",
+      "date": "2027-01-02",
       "title": "Jiben Theory Concept Canon / 技本论概念正典",
       "author": "Huang, Man",
       "license": "CC-BY-4.0",
       "files": [
         {
-          "name": "JBT-00001273_技本论概念正典_3.0.0_ZH-EN.md",
-          "download": "https://github.com/huangmanresearch/jiben-concept-canon/releases/download/v3.0.0/JBT-00001273_._3.0.0_ZH-EN.md",
-          "bytes": 925044,
-          "sha256": "5cc631af2f9882a26474045241136ddcf81ac5a90878a3720470996f652bd382",
-          "md5": "2fef3fc7c5c50e4c5cf69b13d7b0b3bf"
+          "name": "JBT-00001273_技本论概念正典_2027.1.0_ZH-EN.md",
+          "download": "https://github.com/huangmanresearch/jiben-concept-canon/releases/download/v2027.1.0/JBT-00001273_._2027.1.0_ZH-EN.md",
+          "bytes": 1070268,
+          "sha256": "89aa40c540939d8021b570cdfbef8403dba22efecc7803f17b1d03f21a6dd3f0",
+          "md5": "a56c98cbc0b210f2328652aba8465a46"
         },
         {
-          "name": "JBT-00001273_技本论概念正典_3.0.0_ZH-EN.pdf",
-          "download": "https://github.com/huangmanresearch/jiben-concept-canon/releases/download/v3.0.0/JBT-00001273_._3.0.0_ZH-EN.pdf",
-          "bytes": 2118448,
-          "sha256": "8b6a592d22f4b9a6a0784d12e0cae89583351ffbecac82952776fc8aed31238a",
-          "md5": "0e8912e58a275f5551d9b09f60aceebc"
+          "name": "JBT-00001273_技本论概念正典_2027.1.0_ZH-EN.pdf",
+          "download": "https://github.com/huangmanresearch/jiben-concept-canon/releases/download/v2027.1.0/JBT-00001273_._2027.1.0_ZH-EN.pdf",
+          "bytes": 2270954,
+          "sha256": "c35e9cf9ea530e50a87fb2fa0c4d58ed9c20ad70dba98316637af23631be97ad",
+          "md5": "938649d9e61c332199377ad56cc507f8"
         },
         {
-          "name": "JBT-00001273_技本论概念正典_3.0.0_ZH-EN_README.md",
-          "download": "https://github.com/huangmanresearch/jiben-concept-canon/releases/download/v3.0.0/JBT-00001273_._3.0.0_ZH-EN_README.md",
-          "bytes": 5799,
-          "sha256": "8e864cc9ae936c875c5845bdd0ab02d24ddb00bba111aa59834f24c9e0c0bc62",
-          "md5": "04d2bb6bb57d1a369d2c050ee267cb06"
+          "name": "JBT-00001273_技本论概念正典_2027.1.0_ZH-EN_README.md",
+          "download": "https://github.com/huangmanresearch/jiben-concept-canon/releases/download/v2027.1.0/JBT-00001273_._2027.1.0_ZH-EN_README.md",
+          "bytes": 2181,
+          "sha256": "ac6c9cc67a80738da7c89458873d21ad53e5d392a80104f56930f6ad0e0a5000",
+          "md5": "ecda3c576121e43cb8c358fd643a39dc"
         },
         {
-          "name": "JBT-00001273_技本论概念正典_3.0.0_ZH-EN_SHA256SUMS.txt",
-          "download": "https://github.com/huangmanresearch/jiben-concept-canon/releases/download/v3.0.0/JBT-00001273_._3.0.0_ZH-EN_SHA256SUMS.txt",
-          "bytes": 867,
-          "sha256": "5491e8c80eefe73d9ff8c76877755532351d288bfa6c555e1e1cc19e02f32254",
-          "md5": "8c1c340a59f4fa71fa7937564574e073"
+          "name": "JBT-00001273_技本论概念正典_2027.1.0_ZH-EN_SHA256SUMS.txt",
+          "download": "https://github.com/huangmanresearch/jiben-concept-canon/releases/download/v2027.1.0/JBT-00001273_._2027.1.0_ZH-EN_SHA256SUMS.txt",
+          "bytes": 888,
+          "sha256": "cccb8e07d8b88f6e5f1fbc1541753535fbd96ab5b40e8cca5103a24d0a631647",
+          "md5": "311e8478ec27b67e0b2ba63482ebbd3e"
         },
         {
-          "name": "JBT-00001273_技本论概念正典_3.0.0_ZH-EN_concepts.csv",
-          "download": "https://github.com/huangmanresearch/jiben-concept-canon/releases/download/v3.0.0/JBT-00001273_._3.0.0_ZH-EN_concepts.csv",
-          "bytes": 82377,
-          "sha256": "2ab23d801c6aae0c059e92b787d3e095438869df4b57b03ed11c05f64144fcdb",
-          "md5": "44fc87ad3a5e61dca703341ddd487130"
+          "name": "JBT-00001273_技本论概念正典_2027.1.0_ZH-EN_concepts.csv",
+          "download": "https://github.com/huangmanresearch/jiben-concept-canon/releases/download/v2027.1.0/JBT-00001273_._2027.1.0_ZH-EN_concepts.csv",
+          "bytes": 85848,
+          "sha256": "235585511d20a9a5e017cc441929b6d2de42e5e40d56eef7561a4926eec113ce",
+          "md5": "4e55818a34fc60f2cbf00ce20fca0eb0"
         },
         {
-          "name": "JBT-00001273_技本论概念正典_3.0.0_ZH-EN_concepts.graphml",
-          "download": "https://github.com/huangmanresearch/jiben-concept-canon/releases/download/v3.0.0/JBT-00001273_._3.0.0_ZH-EN_concepts.graphml",
-          "bytes": 146465,
-          "sha256": "4fb7fa58b9dfe84384610e755dddb3ad2bd2f945246f8fdd19b32f7dbe9e4e01",
-          "md5": "ae47f5b6bdd5c56cf942f6aaf988d3d1"
+          "name": "JBT-00001273_技本论概念正典_2027.1.0_ZH-EN_concepts.graphml",
+          "download": "https://github.com/huangmanresearch/jiben-concept-canon/releases/download/v2027.1.0/JBT-00001273_._2027.1.0_ZH-EN_concepts.graphml",
+          "bytes": 149994,
+          "sha256": "58718ea70e13c365e7d0536691e1f807ae12fde05674bc63ec30df8cd4134e60",
+          "md5": "420d15bea9ebd90c69b2859c488e5c8a"
         },
         {
-          "name": "JBT-00001273_技本论概念正典_3.0.0_ZH-EN_concepts.jsonl",
-          "download": "https://github.com/huangmanresearch/jiben-concept-canon/releases/download/v3.0.0/JBT-00001273_._3.0.0_ZH-EN_concepts.jsonl",
-          "bytes": 843291,
-          "sha256": "817842f9ca819540699826b6bc19d1d28fb35ad856681d08afbc82d353719bc3",
-          "md5": "6bd2828381460ae922322945d47c4998"
+          "name": "JBT-00001273_技本论概念正典_2027.1.0_ZH-EN_concepts.jsonl",
+          "download": "https://github.com/huangmanresearch/jiben-concept-canon/releases/download/v2027.1.0/JBT-00001273_._2027.1.0_ZH-EN_concepts.jsonl",
+          "bytes": 990021,
+          "sha256": "16700e86f755c26c36dc3b833f7c61ff60f45c231c5171675a21fe5e39ded461",
+          "md5": "293dc5d9f78c9446a81a50cf3b0ee344"
         },
         {
-          "name": "JBT-00001273_技本论概念正典_3.0.0_ZH-EN_relations.csv",
-          "download": "https://github.com/huangmanresearch/jiben-concept-canon/releases/download/v3.0.0/JBT-00001273_._3.0.0_ZH-EN_relations.csv",
-          "bytes": 11738,
-          "sha256": "72b3bbca9bba4442404965884bc5e8c8ead293976d8a1040ebad46c4240cb4cc",
-          "md5": "db7d1257a7ed848a3f37438bc14db70b"
+          "name": "JBT-00001273_技本论概念正典_2027.1.0_ZH-EN_relations.csv",
+          "download": "https://github.com/huangmanresearch/jiben-concept-canon/releases/download/v2027.1.0/JBT-00001273_._2027.1.0_ZH-EN_relations.csv",
+          "bytes": 13152,
+          "sha256": "7e5e84ae98a572fc5842de6885d8fe56493cb6ed35a920b647cb47129eaa6942",
+          "md5": "505d6c3820ccc3593b471f446bf0a234"
         }
       ]
     },
@@ -80,23 +80,23 @@
       "en": "TechCore Algebra Theorem Library",
       "zh": "科技核代数定理库",
       "repository": "https://github.com/huangmanresearch/techcore-algebra-theorems",
-      "release": "https://github.com/huangmanresearch/techcore-algebra-theorems/releases/tag/tca6-v6.28",
-      "tag": "tca6-v6.28",
-      "commit": "5b2c3b63a87ace48a7a87d6be7847cec0919eb38",
-      "version": "TCA6 v6.28",
-      "version_doi": "10.5281/zenodo.25796749",
+      "release": "https://github.com/huangmanresearch/techcore-algebra-theorems/releases/tag/v2027.1.0",
+      "tag": "v2027.1.0",
+      "commit": "04b4dcd3a5455cca2a751094daf33a8d152254a3",
+      "version": "2027.1.0",
+      "version_doi": "10.5281/zenodo.25897422",
       "concept_doi": "10.5281/zenodo.24926742",
-      "date": "2026-12-30",
+      "date": "2027-01-02",
       "title": "科技核代数定理库",
       "author": "Huang, Man",
       "license": "CC-BY-4.0",
       "files": [
         {
-          "name": "JBT-00001257_科技核代数定理库_v6.28_ZH.zip",
-          "download": "https://github.com/huangmanresearch/techcore-algebra-theorems/releases/download/tca6-v6.28/JBT-00001257_._v6.28_ZH.zip",
-          "bytes": 6511765,
-          "sha256": "1808d9ce45aceb907f32d0d025f0841596e08a1f4cfc84262237fcfe42aa6a9a",
-          "md5": "c26b67422e924bf5ab10c512a583414a"
+          "name": "JBT-00001257_科技核代数定理库_2027.1.0_EN-ZH.zip",
+          "download": "https://github.com/huangmanresearch/techcore-algebra-theorems/releases/download/v2027.1.0/JBT-00001257_._2027.1.0_EN-ZH.zip",
+          "bytes": 13779189,
+          "sha256": "93991ba7ded459e7915a24e5854da171189eb390c7084a669268455551849581",
+          "md5": "0d2cb8d9f91c6d7791ef089eab07e6ca"
         }
       ]
     },
@@ -105,23 +105,23 @@
       "en": "CORE",
       "zh": "共同理论纲领",
       "repository": "https://github.com/huangmanresearch/jiben-core-unfolding",
-      "release": "https://github.com/huangmanresearch/jiben-core-unfolding/releases/tag/core-r24",
-      "tag": "core-r24",
-      "commit": "f2db4a3e2b896eea3cef3ecd42749f5476e4d060",
-      "version": "CORE R24",
-      "version_doi": "10.5281/zenodo.25796755",
+      "release": "https://github.com/huangmanresearch/jiben-core-unfolding/releases/tag/v2027.1.0",
+      "tag": "v2027.1.0",
+      "commit": "534331a36bb29715bd3069614a290c0056881d44",
+      "version": "2027.1.0",
+      "version_doi": "10.5281/zenodo.25897426",
       "concept_doi": "10.5281/zenodo.25061169",
-      "date": "2026-12-30",
+      "date": "2027-01-02",
       "title": "Jiben Core-Unfolding Theory: Common Theoretical Framework",
       "author": "Huang, Man",
       "license": "CC-BY-4.0",
       "files": [
         {
-          "name": "JBT-00001258_技本·核展论共同理论纲领_R24_ZH.md",
-          "download": "https://github.com/huangmanresearch/jiben-core-unfolding/releases/download/core-r24/JBT-00001258_._R24_ZH.md",
-          "bytes": 268102,
-          "sha256": "c6eb0a3b26ccb0ed8f149f9844bbb72438e213ee719d09e4cbaae3e06d53f8cc",
-          "md5": "420e10ebd8c052e1f9c8c36fbec9e936"
+          "name": "JBT-00001258_技本·核展论共同理论纲领_2027.1.0_EN-ZH.md",
+          "download": "https://github.com/huangmanresearch/jiben-core-unfolding/releases/download/v2027.1.0/JBT-00001258_._2027.1.0_EN-ZH.md",
+          "bytes": 827217,
+          "sha256": "3f757cb14008e5d2433d0679d8eccd0742a622907dc01a47c73cb1b689d792c4",
+          "md5": "462ebcd3911c36beefd56d8b7df3a0fc"
         }
       ]
     }
